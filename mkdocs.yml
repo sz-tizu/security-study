@@ -1,0 +1,127 @@
+site_name: セキュリティ深掘りノート
+site_description: AWS Certified Security - Specialty と 情報処理安全確保支援士 に合格できる水準まで、仕組みから理解するためのセキュリティ学習サイト
+site_url: https://sz-tizu.github.io/security-study/
+repo_url: https://github.com/sz-tizu/security-study
+repo_name: sz-tizu/security-study
+edit_uri: edit/main/docs/
+copyright: "&copy; 2026 tizu — 学習目的の資料です。正確性は一次情報（公式ドキュメント・IPA・NIST等）で必ず確認してください。"
+
+theme:
+  name: material
+  language: ja
+  font: false
+  icon:
+    logo: material/shield-lock-outline
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: ダークモードに切り替え
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: ライトモードに切り替え
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - navigation.instant
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tooltips
+    - content.tabs.link
+
+validation:
+  links:
+    anchors: warn
+
+plugins:
+  - search:
+      lang: ja
+
+extra_css:
+  - assets/css/extra.css
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.critic
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - ホーム:
+      - index.md
+      - 学習ガイド: guide/how-to-study.md
+      - 試験制度まとめ: guide/exams.md
+  - 基礎理論:
+      - fundamentals/index.md
+      - セキュリティとリスクの考え方: fundamentals/risk.md
+      - 暗号技術: fundamentals/crypto.md
+      - PKIとTLS: fundamentals/pki-tls.md
+      - 認証・認可・ID連携: fundamentals/auth.md
+      - ネットワークセキュリティ: fundamentals/network.md
+      - Webアプリケーションセキュリティ: fundamentals/web.md
+      - 攻撃手法と脅威インテリジェンス: fundamentals/attacks.md
+      - セキュア開発: fundamentals/secure-dev.md
+      - 運用・インシデント対応・フォレンジック: fundamentals/operations.md
+      - ガバナンス・法規・フレームワーク: fundamentals/governance.md
+  - AWSセキュリティ:
+      - aws/index.md
+      - IAMとアクセス制御: aws/iam.md
+      - 検知（Detection）: aws/detection.md
+      - インシデント対応: aws/incident-response.md
+      - インフラストラクチャ保護: aws/infrastructure.md
+      - データ保護とKMS: aws/data-protection.md
+      - ガバナンスとマルチアカウント: aws/governance.md
+      - 生成AIのセキュリティ: aws/genai.md
+      - 試験シナリオ演習: aws/scenarios.md
+  - 支援士対策:
+      - sc/index.md
+      - 科目Bの解き方: sc/kamoku-b.md
+      - ケーススタディ演習: sc/case-studies.md
+      - 頻出キーワード集: sc/keywords.md
+  - ハンズオン:
+      - labs/index.md
+      - AWSラボ: labs/aws-labs.md
+      - Web・CTFラボ: labs/web-labs.md
+  - 参考文献・リンク集: references.md

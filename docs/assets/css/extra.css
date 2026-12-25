@@ -1,0 +1,59 @@
+/* 日本語の可読性を優先したタイポグラフィ調整 */
+:root {
+  --md-text-font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --md-code-font-family: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+
+.md-typeset h1 { font-weight: 700; letter-spacing: 0.02em; }
+.md-typeset h2 {
+  font-weight: 700;
+  border-bottom: 2px solid var(--md-default-fg-color--lightest);
+  padding-bottom: 0.25em;
+  margin-top: 2.2em;
+}
+.md-typeset h3 { font-weight: 700; }
+
+/* 表は横スクロールで崩れないように */
+.md-typeset table:not([class]) { font-size: 0.74rem; }
+.md-typeset table:not([class]) th { white-space: nowrap; }
+
+/* Mermaid 図をカード風に */
+.md-typeset .mermaid {
+  background: var(--md-code-bg-color);
+  border-radius: 8px;
+  padding: 1rem 0.5rem;
+  margin: 1.2em 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* トップページのカード */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card { border-radius: 10px; }
+
+/* 試験タグ */
+.tag-aws, .tag-sc, .tag-both {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.05em 0.6em;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-right: 0.3em;
+  line-height: 1.6;
+}
+.tag-aws  { background: #ff99001f; color: #b86e00; border: 1px solid #ff990066; }
+.tag-sc   { background: #3f51b51f; color: #3949ab; border: 1px solid #3f51b566; }
+.tag-both { background: #0096881f; color: #00796b; border: 1px solid #00968866; }
+[data-md-color-scheme="slate"] .tag-aws  { color: #ffb74d; }
+[data-md-color-scheme="slate"] .tag-sc   { color: #9fa8da; }
+[data-md-color-scheme="slate"] .tag-both { color: #80cbc4; }
+
+/* 「なぜ？」を強調する用の定義リスト */
+.md-typeset dl dt { font-weight: 700; }
